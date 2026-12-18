@@ -239,6 +239,17 @@ figure img{border-color:#4a4234}
 @media(max-width:820px){.vs{grid-template-columns:1fr}}
 .vs .era{margin:0}
 .person .bg{border-top:1px dashed var(--line);padding-top:10px}
+/* per person vs per adult (18+) side-by-side cards */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+@media(max-width:720px){.pair{grid-template-columns:1fr}}
+.pair .tile{padding:20px 16px}
+.pair .tile b{font-size:clamp(34px,6vw,46px)}
+.pair .tile.adult{border:2px solid var(--gold)}
+.pair .tile.adult b{color:var(--gold);text-shadow:0 0 18px rgba(255,201,77,.45)}
+#panel-solution .pair .tile.adult b{color:#f0d9a0;text-shadow:none}
+.tile .sub{display:block;font-family:system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);margin-top:10px}
+.pc-adult{border-top:2px solid var(--gold);margin-top:16px;padding-top:14px}
+.pc-adult .pc-per{color:var(--gold);text-shadow:0 0 18px rgba(255,201,77,.45)}
 </style>
 </head>
 <body>
@@ -273,15 +284,21 @@ figure img{border-color:#4a4234}
     <p><b>Per capita</b> just means <b>per person</b> — the total divided by everybody:
     every man, woman, and kid in the country. It does <i>not</i> mean everybody gets $97,000.
     It&rsquo;s the pie cut into equal slices on paper, so we can compare.</p>
-    <div class="tiles">
-      <div class="tile"><b>$97,000</b><span>a year</span></div>
-      <div class="tile"><b>$8,100</b><span>a month</span></div>
-      <div class="tile"><b>$1,870</b><span>a week</span></div>
-      <div class="tile"><b>$46.75</b><span>an hour*</span></div>
+    <p>But kids don&rsquo;t earn wages or pay rent, so here is the same pie cut a second way:
+    <b>per adult</b> — divided only among people <b>18 and over</b>. There are about
+    <b>270 million adults</b> (about 79% of the country), so each adult slice comes out
+    bigger. It is not extra money — it is the same $33.06 trillion, split among fewer people.
+    From here on, this page shows <b>both numbers side by side</b> wherever it breaks
+    something down per person.</p>
+    <div class="pair">
+      <div class="tile"><b>$97,000</b><span>PER PERSON, PER YEAR<br>everybody, kids included (&divide; 340 million)</span>
+        <span class="sub">&asymp; $8,100 a month<br>&asymp; $1,870 a week<br>&asymp; $46.75 an hour*</span></div>
+      <div class="tile adult"><b>&asymp; $122,400</b><span>PER ADULT (18+), PER YEAR<br>adults only (&divide; about 270 million)</span>
+        <span class="sub">&asymp; $10,200 a month<br>&asymp; $2,355 a week<br>&asymp; $58.87 an hour*</span></div>
     </div>
     <p class="note">*Spread over a full-time work year of 2,080 hours (40 hours × 52 weeks),
     just to put it in wage terms.</p>
-    <p class="src-line"><b>Source &amp; math:</b> GDP $33.06 trillion (3rd quarter 2026, yearly rate) from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>; population about 340 million (Census estimate 342.3 million, rounded) from <a class="src-link" href="https://usafacts.org/articles/us-population-growth-hit-a-historic-low-in-2026/">Census population via USAFacts</a>. Formula: $33.06 trillion &divide; 340 million &asymp; $97,000 per person per year; month = &divide; 12, week = &divide; 52, hour = &divide; 2,080.</p>
+    <p class="src-line"><b>Source &amp; math:</b> GDP $33.06 trillion (3rd quarter 2026, yearly rate) from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>; population about 340 million (Census estimate 342.3 million, rounded) from <a class="src-link" href="https://usafacts.org/articles/us-population-growth-hit-a-historic-low-in-2026/">Census population via USAFacts</a>. Formula: $33.06 trillion &divide; 340 million &asymp; $97,000 per person per year. Adults 18 and over: 270,095,708 in the Census Bureau&rsquo;s ACS 2025 (79.0% of 341,784,859 people; the Census Vintage estimate for July 1, 2025 is 269,763,509) — this page rounds to about 270 million adults, from <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>. Per adult: $33.06 trillion &divide; 270 million &asymp; $122,400 per adult per year. For both: month = &divide; 12, week = &divide; 52, hour = &divide; 2,080.</p>
 
   </section>
 
@@ -299,19 +316,19 @@ figure img{border-color:#4a4234}
         style="background:conic-gradient(var(--rust) 0 21.1%, var(--teal) 21.1% 86.7%, var(--gold) 86.7% 100%)"></div>
       <div class="legend">
         <div class="leg"><span class="sw" style="background:var(--rust)"></span>
-          <div class="who"><b>Top 1 person</b><small>about 21¢ of every income dollar · in real life about 3.4 million people · roughly $7 trillion a year · about $2 million per person in that group · the top 0.1% zoomed in on below is already counted inside this slice</small></div>
+          <div class="who"><b>Top 1 person</b><small>about 21¢ of every income dollar · in real life about 3.4 million people · roughly $7 trillion a year · about $2 million per person in that group (&asymp; $2,583,578 per adult 18+) · the top 0.1% zoomed in on below is already counted inside this slice</small></div>
           <span class="pct">21.1%</span></div>
         <div class="leg"><span class="sw" style="background:var(--teal)"></span>
-          <div class="who"><b>Middle 49 people</b><small>about 66¢ of every income dollar, split 49 ways · in real life about 166.6 million people · roughly $21.69 trillion a year · about $130,176 per person · everybody between the bottom half and the top 1%</small></div>
+          <div class="who"><b>Middle 49 people</b><small>about 66¢ of every income dollar, split 49 ways · in real life about 166.6 million people · roughly $21.69 trillion a year · about $130,176 per person (&asymp; $163,926 per adult 18+) · everybody between the bottom half and the top 1%</small></div>
           <span class="pct">65.6%</span></div>
         <div class="leg"><span class="sw" style="background:var(--gold)"></span>
-          <div class="who"><b>Bottom 50 people</b><small>about 13¢ of every income dollar, split 50 ways · in real life about 170 million people · roughly $4.4 trillion a year · about $26,000 per person</small></div>
+          <div class="who"><b>Bottom 50 people</b><small>about 13¢ of every income dollar, split 50 ways · in real life about 170 million people · roughly $4.4 trillion a year · about $26,000 per person (&asymp; $32,570 per adult 18+)</small></div>
           <span class="pct">13.3%</span></div>
       </div>
     </div>
 
 
-    <p class="src-line"><b>Source &amp; math:</b> income shares (top 1% = 21.1%, bottom 50% = 13.3%, 2025 pre-tax; middle 49% = 100 &minus; 21.1 &minus; 13.3 = 65.6%) from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>. Dollar figures lay those shares on the $33.06 trillion pie from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>: group dollars = share &times; $33.06 trillion; per person = group dollars &divide; people in the group (1%, 49%, or 50% of 340 million).</p>
+    <p class="src-line"><b>Source &amp; math:</b> income shares (top 1% = 21.1%, bottom 50% = 13.3%, 2025 pre-tax; middle 49% = 100 &minus; 21.1 &minus; 13.3 = 65.6%) from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>. Dollar figures lay those shares on the $33.06 trillion pie from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>: group dollars = share &times; $33.06 trillion; per person = group dollars &divide; people in the group (1%, 49%, or 50% of 340 million); per adult = group dollars &divide; adults in the group (the same 1%, 49%, or 50% of about 270 million adults 18+, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>).</p>
     <h3 style="margin-top:34px">Same income pie — with top 0.1% shown separately</h3>
     <p>Same pie, same total — the only change is the top slice is split in two.
     The <b>dark red</b> slice is the <b>top 0.1%</b> (1 person in every 1,000), and the
@@ -324,21 +341,21 @@ figure img{border-color:#4a4234}
         style="background:conic-gradient(var(--darkrust) 0 10.06%, var(--rust) 10.06% 21.1%, var(--teal) 21.1% 86.7%, var(--gold) 86.7% 100%)"></div>
       <div class="legend">
         <div class="leg"><span class="sw" style="background:var(--darkrust)"></span>
-          <div class="who"><b>Top 0.1%</b><small>1 person in every 1,000 · about 10¢ of every income dollar · in real life about 340,000 people · roughly $3.33 trillion a year · about $9,781,871 per person</small></div>
+          <div class="who"><b>Top 0.1%</b><small>1 person in every 1,000 · about 10¢ of every income dollar · in real life about 340,000 people · roughly $3.33 trillion a year · about $9,781,871 per person (&asymp; $12,317,911 per adult 18+)</small></div>
           <span class="pct">10.06%</span></div>
         <div class="leg"><span class="sw" style="background:var(--rust)"></span>
-          <div class="who"><b>Rest of the top 1%</b><small>the next 0.9% · about 11¢ of every income dollar · in real life about 3.06 million people · roughly $3.65 trillion a year · about $1,192,757 per person</small></div>
+          <div class="who"><b>Rest of the top 1%</b><small>the next 0.9% · about 11¢ of every income dollar · in real life about 3.06 million people · roughly $3.65 trillion a year · about $1,192,757 per person (&asymp; $1,501,985 per adult 18+)</small></div>
           <span class="pct">11.04%</span></div>
         <div class="leg"><span class="sw" style="background:var(--teal)"></span>
-          <div class="who"><b>Middle 49 people</b><small>about 66¢ of every income dollar, split 49 ways · in real life about 166.6 million people · roughly $21.69 trillion a year · about $130,176 per person</small></div>
+          <div class="who"><b>Middle 49 people</b><small>about 66¢ of every income dollar, split 49 ways · in real life about 166.6 million people · roughly $21.69 trillion a year · about $130,176 per person (&asymp; $163,926 per adult 18+)</small></div>
           <span class="pct">65.6%</span></div>
         <div class="leg"><span class="sw" style="background:var(--gold)"></span>
-          <div class="who"><b>Bottom 50 people</b><small>about 13¢ of every income dollar, split 50 ways · in real life about 170 million people · roughly $4.4 trillion a year · about $26,000 per person</small></div>
+          <div class="who"><b>Bottom 50 people</b><small>about 13¢ of every income dollar, split 50 ways · in real life about 170 million people · roughly $4.4 trillion a year · about $26,000 per person (&asymp; $32,570 per adult 18+)</small></div>
           <span class="pct">13.3%</span></div>
       </div>
     </div>
     <p class="note">Check the math: 10.06 + 11.04 + 65.6 + 13.3 = 100%. Same whole pie as above.</p>
-    <p class="src-line"><b>Source &amp; math:</b> top 0.1% share (10.06% of all income) from <a class="src-link" href="https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/">IRS Statistics of Income via Tax Foundation (2023)</a>; rest of the top 1% = 21.1% &minus; 10.06% = 11.04%. Dollars = share &times; $33.06 trillion (<a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>); people = 0.1% &times; 340 million = 340,000; per person = group dollars &divide; people.</p>
+    <p class="src-line"><b>Source &amp; math:</b> top 0.1% share (10.06% of all income) from <a class="src-link" href="https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/">IRS Statistics of Income via Tax Foundation (2023)</a>; rest of the top 1% = 21.1% &minus; 10.06% = 11.04%. Dollars = share &times; $33.06 trillion (<a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>); people = 0.1% &times; 340 million = 340,000; per person = group dollars &divide; people; per adult = group dollars &divide; adults in the group (0.1% &times; about 270 million = 270,000 adults; adults from <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>).</p>
 
 
     <h3 style="margin-top:30px">So what are the other 99 people doing?</h3>
@@ -366,10 +383,12 @@ figure img{border-color:#4a4234}
     <p class="src-line"><b>Source &amp; math:</b> the cents and squares are the same shares rounded to whole numbers (21.1 &rarr; 21, 65.6 &rarr; 66, 13.3 &rarr; 13) from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>; the 99 people get 100 &minus; 21.1 = 78.9 cents between them.</p>
 
 
-    <h3 style="margin-top:30px">Each group broken down per person</h3>
+    <h3 style="margin-top:30px">Each group broken down per person — and per adult (18+)</h3>
     <p>Now the same three groups in real dollars. Take each group&rsquo;s share of the
-    <b>$33.06 trillion</b> pie, then divide it by how many people are in that group.
-    That&rsquo;s the <b>per capita</b> number — the group&rsquo;s average per person.</p>
+    <b>$33.06 trillion</b> pie, then divide it two ways: by how many <b>people</b> are in
+    that group (the <b>per capita</b> number — kids included), and by how many
+    <b>adults 18 and over</b> are in that group. Same group dollars both times; the adult
+    number is bigger only because the kids are taken out of the split.</p>
 
     <div class="percap">
       <div class="pc">
@@ -380,6 +399,11 @@ figure img{border-color:#4a4234}
         <p class="pc-per">$2,051,665</p>
         <p class="pc-per-label">per person, per year</p>
         <p class="pc-sub">≈ <b>$170,972</b> a month<br>≈ <b>$986</b> an hour*</p>
+        <div class="pc-adult">
+          <p class="pc-per">$2,583,578</p>
+          <p class="pc-per-label">per adult (18+), per year — split among about 2.7 million adults</p>
+          <p class="pc-sub">≈ <b>$215,298</b> a month<br>≈ <b>$1,242</b> an hour*</p>
+        </div>
         <div class="pc-range">
           <p class="pc-range-label">INCOME RANGE (ONE EARNER)</p>
           <p class="pc-range-val">About $437,000 a year and up</p>
@@ -394,6 +418,11 @@ figure img{border-color:#4a4234}
         <p class="pc-per">$130,176</p>
         <p class="pc-per-label">per person, per year</p>
         <p class="pc-sub">≈ <b>$10,848</b> a month<br>≈ <b>$62.58</b> an hour*</p>
+        <div class="pc-adult">
+          <p class="pc-per">$163,926</p>
+          <p class="pc-per-label">per adult (18+), per year — split among about 132.3 million adults</p>
+          <p class="pc-sub">≈ <b>$13,660</b> a month<br>≈ <b>$78.81</b> an hour*</p>
+        </div>
         <div class="pc-range">
           <p class="pc-range-label">INCOME RANGE (ONE EARNER)</p>
           <p class="pc-range-val">About $47,000 to $437,000 a year</p>
@@ -408,6 +437,11 @@ figure img{border-color:#4a4234}
         <p class="pc-per">$25,865</p>
         <p class="pc-per-label">per person, per year</p>
         <p class="pc-sub">≈ <b>$2,155</b> a month<br>≈ <b>$12.43</b> an hour*</p>
+        <div class="pc-adult">
+          <p class="pc-per">$32,570</p>
+          <p class="pc-per-label">per adult (18+), per year — split among about 135 million adults</p>
+          <p class="pc-sub">≈ <b>$2,714</b> a month<br>≈ <b>$15.66</b> an hour*</p>
+        </div>
         <div class="pc-range">
           <p class="pc-range-label">INCOME RANGE (ONE EARNER)</p>
           <p class="pc-range-val">Up to about $47,000 a year</p>
@@ -419,22 +453,30 @@ figure img{border-color:#4a4234}
     2,080 hours (40 hours × 52 weeks), just to put it in wage terms.</p>
 
 
-    <p class="src-line"><b>Source &amp; math:</b> per-person formula for each card: (share &times; $33.06 trillion) &divide; (group % &times; 340 million people); monthly = yearly &divide; 12; hourly = yearly &divide; 2,080. Shares from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>, pie size from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>. Income ranges per earner from <a class="src-link" href="https://calculateany.org/calculator/income-percentile-calculator">CalculateAny income percentiles</a> and <a class="src-link" href="https://digitalwealthsource.com/data/income-percentile-calculator">Digital Wealth Source income data</a>.</p>
-    <h3>The per-person amounts side by side</h3>
-    <p>Bar length is money — same scale for all three:</p>
+    <p class="src-line"><b>Source &amp; math:</b> per-person formula for each card: (share &times; $33.06 trillion) &divide; (group % &times; 340 million people); per-adult formula: (share &times; $33.06 trillion) &divide; (group % &times; about 270 million adults 18+, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>); monthly = yearly &divide; 12; hourly = yearly &divide; 2,080. Shares from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>, pie size from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>. Income ranges per earner from <a class="src-link" href="https://calculateany.org/calculator/income-percentile-calculator">CalculateAny income percentiles</a> and <a class="src-link" href="https://digitalwealthsource.com/data/income-percentile-calculator">Digital Wealth Source income data</a>.</p>
+    <h3>The per-person and per-adult amounts side by side</h3>
+    <p>Bar length is money — same scale for all six. Each group gets two bars:
+    per person (kids included) and per adult 18+:</p>
     <div class="bar-row"><div class="bar-label"><span>Top 1% — per person</span><b>$2,051,665/yr</b></div>
-      <div class="bar"><i style="width:100%;background:var(--rust)"></i></div></div>
+      <div class="bar"><i style="width:79.4%;background:var(--rust)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Top 1% — per adult (18+)</span><b>$2,583,578/yr</b></div>
+      <div class="bar"><i style="width:100%;background:var(--darkrust)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>Middle 49% — per person</span><b>$130,176/yr</b></div>
-      <div class="bar"><i style="width:6.3%;background:var(--teal)"></i></div></div>
+      <div class="bar"><i style="width:5%;background:var(--teal)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Middle 49% — per adult (18+)</span><b>$163,926/yr</b></div>
+      <div class="bar"><i style="width:6.3%;background:var(--navy)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>Bottom 50% — per person</span><b>$25,865/yr</b></div>
-      <div class="bar"><i style="width:1.3%;background:var(--gold)"></i></div></div>
-    <p>Yes, those last two bars really are that short. The top group&rsquo;s average per person
+      <div class="bar"><i style="width:1%;background:var(--gold)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Bottom 50% — per adult (18+)</span><b>$32,570/yr</b></div>
+      <div class="bar"><i style="width:1.3%;background:var(--slate)"></i></div></div>
+    <p>Yes, those last four bars really are that short. The top group&rsquo;s average
     is about <b>16 times</b> the middle group&rsquo;s, and about <b>79 times</b> the bottom
-    half&rsquo;s. For scale, the equal slice from section 1 was about $97,000 per person —
-    the middle group&rsquo;s average sits above it, the bottom half&rsquo;s well below it.</p>
+    half&rsquo;s — the same either way you cut it, per person or per adult. For scale, the
+    equal slice from section 1 was about $97,000 per person and about $122,400 per adult —
+    the middle group&rsquo;s average sits above both, the bottom half&rsquo;s well below both.</p>
 
 
-    <p class="src-line"><b>Source &amp; math:</b> these bars plot the per-person amounts from the cards above, all on one scale set by the top 1% ($2,051,665 = 100%); ratios are simple division ($2,051,665 &divide; $130,176 &asymp; 16&times;; &divide; $25,865 &asymp; 79&times;). Inputs: <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a> shares on the <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a> pie.</p>
+    <p class="src-line"><b>Source &amp; math:</b> these bars plot the per-person and per-adult amounts from the cards above, all on one scale set by the top 1% per adult ($2,583,578 = 100%); ratios are simple division ($2,051,665 &divide; $130,176 &asymp; 16&times;; &divide; $25,865 &asymp; 79&times;; the per-adult ratios come out the same). Adults 18+ &asymp; 270 million, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>. Inputs: <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a> shares on the <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a> pie.</p>
     <div class="zoom">
       <h3>Zoom in: the top 0.1% — inside the top 1%</h3>
       <p>Now shrink the lens one more step. The <b>top 0.1%</b> is <b>1 person in every 1,000</b> —
@@ -461,18 +503,22 @@ figure img{border-color:#4a4234}
         <div class="tile"><b>$9,781,871</b><span>per person, per year</span></div>
         <div class="tile"><b>≈ $4,703</b><span>an hour, full-time equivalent*</span></div>
       </div>
+      <div class="pair">
+        <div class="tile"><b>$9,781,871</b><span>PER PERSON, PER YEAR<br>&divide; 340,000 people</span></div>
+        <div class="tile adult"><b>$12,317,911</b><span>PER ADULT (18+), PER YEAR<br>&divide; 270,000 adults · &asymp; $5,922 an hour*</span></div>
+      </div>
       <p>That per-person average is about <b>4.8 times</b> the top 1%&rsquo;s average,
       about <b>75 times</b> the middle group&rsquo;s, and about <b>378 times</b> the bottom
       half&rsquo;s. The rest of the top 1% — about 3.06 million people splitting about
-      $3.65 trillion — averages about $1,192,757 per person, so even inside the top 1%,
+      $3.65 trillion — averages about $1,192,757 per person (about $1,501,985 per adult 18+), so even inside the top 1%,
       the very top pulls far ahead.</p>
       <p class="note" style="margin:0"><b>Income range:</b> about <b>$3.1 million a year and up</b>
       per tax return (IRS, tax year 2023 — 153,076 returns at or above $3,100,950).
       Tax returns and people aren&rsquo;t counted the same way, which is why that count is
-      smaller than 340,000 people; the per-person math above uses people, to match the
-      rest of this page.</p>
+      smaller than 340,000 people; the per-person math above uses people and the
+      per-adult math uses adults, to match the rest of this page.</p>
     </div>
-    <p class="src-line"><b>Source &amp; math:</b> top 0.1% share, $3,100,950 threshold, and 153,076 returns from <a class="src-link" href="https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/">IRS Statistics of Income via Tax Foundation (2023)</a>. Formula: 10.06% &times; $33.06 trillion &asymp; $3.33 trillion; &divide; 340,000 people &asymp; $9,781,871 per person; hourly = yearly &divide; 2,080. Pie size from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>.</p>
+    <p class="src-line"><b>Source &amp; math:</b> top 0.1% share, $3,100,950 threshold, and 153,076 returns from <a class="src-link" href="https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/">IRS Statistics of Income via Tax Foundation (2023)</a>. Formula: 10.06% &times; $33.06 trillion &asymp; $3.33 trillion; &divide; 340,000 people &asymp; $9,781,871 per person; &divide; 270,000 adults (0.1% of about 270 million adults 18+, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>) &asymp; $12,317,911 per adult; hourly = yearly &divide; 2,080. Pie size from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>.</p>
 
 
     <h3>And it all adds back up</h3>
@@ -489,7 +535,8 @@ figure img{border-color:#4a4234}
     </div>
     <p class="note">How to read these numbers: they are <b>group averages</b> — everybody in the
     group is counted, not just workers, so kids and people without a paycheck pull the average
-    down. That&rsquo;s why the bottom half averages about $25,865 per person even though the
+    down — that is exactly what the per-adult (18+) numbers take back out. That&rsquo;s why
+    the bottom half averages about $25,865 per person, and $32,570 per adult, even though the
     income range for one earner runs up to about $47,000. The ranges are for
     <b>individual earners</b> (2025 income): the middle earner makes about $46,560–$47,000 a
     year, and the top 1% of earners starts at about $437,468. Income isn&rsquo;t only hourly
@@ -502,7 +549,8 @@ figure img{border-color:#4a4234}
     of income — about <b>$2,051,665 per person</b> in that group. The other 99 people get about
     <b>79 cents between them</b>: the middle 49 split about <b>66 cents</b>
     (about <b>$130,176 per person</b>), and the bottom 50 split about <b>13 cents</b>
-    (about <b>$25,865 per person</b>).</p>
+    (about <b>$25,865 per person</b>). Counted per adult 18+ only, the same three groups
+    average about <b>$2,583,578</b>, <b>$163,926</b>, and <b>$32,570</b>.</p>
     <p class="note">Dollar amounts lay these income shares on the $33.06 trillion pie to show the scale.
     National income and GDP are close cousins, not the exact same measure, so treat the dollars as rough.
     Totals may not add to the penny because of rounding.</p>
@@ -526,22 +574,31 @@ figure img{border-color:#4a4234}
         style="background:conic-gradient(var(--rust) 0 32.5%, var(--navy) 32.5% 68.9%, var(--slate) 68.9% 97.7%, var(--gold) 97.7% 100%)"></div>
       <div class="legend">
         <div class="leg"><span class="sw" style="background:var(--rust)"></span>
-          <div class="who"><b>Top 1% of households</b><small>about $60.3 trillion</small></div>
+          <div class="who"><b>Top 1% of households</b><small>about $60.3 trillion · &asymp; $17,779,412 per person · &asymp; $22,388,889 per adult (18+)</small></div>
           <span class="pct">32.5%</span></div>
         <div class="leg"><span class="sw" style="background:var(--navy)"></span>
-          <div class="who"><b>Next 9%</b><small>about $67.6 trillion</small></div>
+          <div class="who"><b>Next 9%</b><small>about $67.6 trillion · &asymp; $2,212,549 per person · &asymp; $2,786,173 per adult (18+)</small></div>
           <span class="pct">36.4%</span></div>
         <div class="leg"><span class="sw" style="background:var(--slate)"></span>
-          <div class="who"><b>Middle 40%</b><small>about $53.5 trillion</small></div>
+          <div class="who"><b>Middle 40%</b><small>about $53.5 trillion · &asymp; $393,882 per person · &asymp; $496,000 per adult (18+)</small></div>
           <span class="pct">28.8%</span></div>
         <div class="leg"><span class="sw" style="background:var(--gold)"></span>
-          <div class="who"><b>Bottom 50% of households</b><small>about $4.3 trillion — see that thin gold sliver</small></div>
+          <div class="who"><b>Bottom 50% of households</b><small>about $4.3 trillion — see that thin gold sliver · &asymp; $25,165 per person · &asymp; $31,689 per adult (18+)</small></div>
           <span class="pct">2.3%</span></div>
       </div>
     </div>
 
 
-    <p class="src-line"><b>Source &amp; math:</b> wealth shares and the roughly $186 trillion total (2nd quarter 2026) from <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>. Formula: group dollars = share &times; $186 trillion (for example 32.5% &times; $186T &asymp; $60.3T; 2.3% &times; $186T &asymp; $4.3T).</p>
+    <p class="src-line"><b>Source &amp; math:</b> wealth shares and the roughly $186 trillion total (2nd quarter 2026) from <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>. Formula: group dollars = share &times; $186 trillion (for example 32.5% &times; $186T &asymp; $60.3T; 2.3% &times; $186T &asymp; $4.3T); per person = group dollars &divide; (group % &times; 340 million people); per adult = group dollars &divide; (group % &times; about 270 million adults 18+, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>). Honest label: the Fed groups households, so the per-person and per-adult wealth figures are a rough scale check from that division, not a Fed-published average.</p>
+    <h3 style="margin-top:30px">All that wealth, per person — and per adult (18+)</h3>
+    <p>If everything owned were split evenly on paper, the same two cuts as the income pie:</p>
+    <div class="pair">
+      <div class="tile"><b>$547,059</b><span>WEALTH PER PERSON<br>$186 trillion &divide; 340 million people</span></div>
+      <div class="tile adult"><b>$688,889</b><span>WEALTH PER ADULT (18+)<br>$186 trillion &divide; about 270 million adults</span></div>
+    </div>
+    <p class="note">That is a paper average, not what a typical person owns — the pie above
+    shows how unevenly it is actually held, and most of it is houses and retirement accounts,
+    not cash.</p>
     <h3 style="margin-top:34px">Same wealth pie — with top 0.1% shown separately</h3>
     <p>Same pie, same total — about <b>$186 trillion</b> in total household wealth.
     The only change is the top slice is split in two: the <b>dark red</b> slice is the
@@ -555,25 +612,25 @@ figure img{border-color:#4a4234}
         style="background:conic-gradient(var(--darkrust) 0 15%, var(--rust) 15% 32.5%, var(--navy) 32.5% 68.9%, var(--slate) 68.9% 97.7%, var(--gold) 97.7% 100%)"></div>
       <div class="legend">
         <div class="leg"><span class="sw" style="background:var(--darkrust)"></span>
-          <div class="who"><b>Top 0.1%</b><small>about $27.9 trillion — out of about $186 trillion in total household wealth</small></div>
+          <div class="who"><b>Top 0.1%</b><small>about $27.9 trillion — out of about $186 trillion in total household wealth · &asymp; $82,058,824 per person · &asymp; $103,333,333 per adult (18+)</small></div>
           <span class="pct">15.0%</span></div>
         <div class="leg"><span class="sw" style="background:var(--rust)"></span>
-          <div class="who"><b>Rest of the top 1%</b><small>the next 0.9% · about $32.4 trillion</small></div>
+          <div class="who"><b>Rest of the top 1%</b><small>the next 0.9% · about $32.4 trillion · &asymp; $10,637,255 per person · &asymp; $13,395,062 per adult (18+)</small></div>
           <span class="pct">17.5%</span></div>
         <div class="leg"><span class="sw" style="background:var(--navy)"></span>
-          <div class="who"><b>Next 9%</b><small>about $67.6 trillion</small></div>
+          <div class="who"><b>Next 9%</b><small>about $67.6 trillion · &asymp; $2,212,549 per person · &asymp; $2,786,173 per adult (18+)</small></div>
           <span class="pct">36.4%</span></div>
         <div class="leg"><span class="sw" style="background:var(--slate)"></span>
-          <div class="who"><b>Middle 40%</b><small>about $53.5 trillion</small></div>
+          <div class="who"><b>Middle 40%</b><small>about $53.5 trillion · &asymp; $393,882 per person · &asymp; $496,000 per adult (18+)</small></div>
           <span class="pct">28.8%</span></div>
         <div class="leg"><span class="sw" style="background:var(--gold)"></span>
-          <div class="who"><b>Bottom 50% of households</b><small>about $4.3 trillion — see that thin gold sliver</small></div>
+          <div class="who"><b>Bottom 50% of households</b><small>about $4.3 trillion — see that thin gold sliver · &asymp; $25,165 per person · &asymp; $31,689 per adult (18+)</small></div>
           <span class="pct">2.3%</span></div>
       </div>
     </div>
     <p class="note">Check the math: 15.0 + 17.5 + 36.4 + 28.8 + 2.3 = 100% of the
     roughly $186 trillion total. Same whole pie as above; dollar figures are rounded.</p>
-    <p class="src-line"><b>Source &amp; math:</b> top 0.1% share (15.0%) and all other shares from <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>; rest of the top 1% = 32.5% &minus; 15.0% = 17.5%. Formula: dollars = share &times; $186 trillion total (15.0% &times; $186T &asymp; $27.9T).</p>
+    <p class="src-line"><b>Source &amp; math:</b> top 0.1% share (15.0%) and all other shares from <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>; rest of the top 1% = 32.5% &minus; 15.0% = 17.5%. Formula: dollars = share &times; $186 trillion total (15.0% &times; $186T &asymp; $27.9T); per person = group dollars &divide; (group % &times; 340 million); per adult = group dollars &divide; (group % &times; about 270 million adults 18+, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>) — a rough scale check, since the Fed groups households.</p>
 
 
     <h3 style="margin-top:30px">As 100 squares</h3>
@@ -603,14 +660,21 @@ figure img{border-color:#4a4234}
         <div class="nl"><span class="sw" style="background:var(--slate)"></span><span><b>Middle 40%</b> — 28.8% · about $53.5 trillion</span></div>
         <div class="nl"><span class="sw" style="background:var(--gold)"></span><span><b>Bottom 50%</b> — 2.3% · about $4.3 trillion</span></div>
       </div>
+      <div class="pair">
+        <div class="tile"><b>$82,058,824</b><span>TOP 0.1% WEALTH PER PERSON<br>$27.9 trillion &divide; 340,000 people</span></div>
+        <div class="tile adult"><b>$103,333,333</b><span>TOP 0.1% WEALTH PER ADULT (18+)<br>$27.9 trillion &divide; 270,000 adults</span></div>
+      </div>
       <p style="margin:16px 0 0">Put plainly: the top 0.1% owns about <b>6&frac12; times</b>
       what the entire bottom half owns put together — $27.9 trillion (out of about
       $186 trillion total) against $4.3 trillion.</p>
     </div>
 
     <p class="takeaway">The top 1% owns about <b>a third of everything</b> — roughly
-    <b>14 times</b> what the entire bottom half owns put together.</p>
-    <p class="src-line"><b>Source &amp; math:</b> ratios are division of the dollar figures above: $27.9T &divide; $4.3T &asymp; 6&frac12;&times; and $60.3T &divide; $4.3T &asymp; 14&times;. Shares, dollars, and the $186 trillion total from <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>.</p>
+    <b>14 times</b> what the entire bottom half owns put together. Split evenly on paper,
+    all that wealth would be about <b>$547,059 per person</b>, or <b>$688,889 per adult
+    18+</b> — the bottom half&rsquo;s actual average is about $25,165 per person
+    ($31,689 per adult).</p>
+    <p class="src-line"><b>Source &amp; math:</b> ratios are division of the dollar figures above: $27.9T &divide; $4.3T &asymp; 6&frac12;&times; and $60.3T &divide; $4.3T &asymp; 14&times;; whole-pie averages: $186T &divide; 340 million people &asymp; $547,059 per person and $186T &divide; about 270 million adults 18+ (<a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>) &asymp; $688,889 per adult; group per-person/per-adult figures divide group dollars by the group&rsquo;s share of 340 million people / 270 million adults — a rough scale check, since the Fed groups households. Shares, dollars, and the $186 trillion total from <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>.</p>
 
   </section>
 
@@ -657,20 +721,23 @@ figure img{border-color:#4a4234}
     bar length is money:</p>
 
     <div class="bar-row"><div class="bar-label"><span>Federal minimum — $7.25/hr</span><b>$15,080/yr</b></div>
-      <div class="bar"><i style="width:15.5%;background:var(--slate)"></i></div></div>
+      <div class="bar"><i style="width:12.3%;background:var(--slate)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>Minnesota minimum — $11.41/hr</span><b>$23,733/yr</b></div>
-      <div class="bar"><i style="width:24.5%;background:var(--navy)"></i></div></div>
+      <div class="bar"><i style="width:19.4%;background:var(--navy)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>Minnesota from Jan 1, 2027 — $11.87/hr</span><b>$24,690/yr</b></div>
-      <div class="bar"><i style="width:25.5%;background:var(--navy)"></i></div></div>
+      <div class="bar"><i style="width:20.2%;background:var(--navy)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span><b>Proposed $25/hr</b></span><b>$52,000/yr</b></div>
-      <div class="bar"><i style="width:53.6%;background:var(--gold)"></i></div></div>
-    <div class="bar-row"><div class="bar-label"><span>GDP per person (the equal slice)</span><b>$97,000/yr</b></div>
-      <div class="bar"><i style="width:100%;background:var(--teal)"></i></div></div>
+      <div class="bar"><i style="width:42.5%;background:var(--gold)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>GDP per person (the equal slice, kids included)</span><b>$97,000/yr</b></div>
+      <div class="bar"><i style="width:79.2%;background:var(--teal)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>GDP per adult 18+ (the equal slice, adults only)</span><b>&asymp; $122,400/yr</b></div>
+      <div class="bar"><i style="width:100%;background:var(--darkrust)"></i></div></div>
 
 
-    <p class="src-line"><b>Source &amp; math:</b> formula for every bar: yearly pay = hourly wage &times; 2,080 hours (40 &times; 52), before taxes; bar length is scaled to the $97,000 equal slice. Inputs: Minnesota rates from <a class="src-link" href="https://www.dli.mn.gov/minwage">Minnesota Dept. of Labor &amp; Industry</a>, the proposed $25 from <a class="src-link" href="https://www.usatoday.com/story/money/economy/2026/12/18/democrats-eye-federal-minimum-wage-increase/93230906007/">USA Today, Dec 18, 2026</a>, the equal slice from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a> (section 1, The Pie tab).</p>
+    <p class="src-line"><b>Source &amp; math:</b> formula for every bar: yearly pay = hourly wage &times; 2,080 hours (40 &times; 52), before taxes; bar length is scaled to the &asymp;$122,400 per-adult equal slice ($33.06 trillion &divide; about 270 million adults 18+, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>); the $97,000 per-person slice is $33.06 trillion &divide; 340 million people. Inputs: Minnesota rates from <a class="src-link" href="https://www.dli.mn.gov/minwage">Minnesota Dept. of Labor &amp; Industry</a>, the proposed $25 from <a class="src-link" href="https://www.usatoday.com/story/money/economy/2026/12/18/democrats-eye-federal-minimum-wage-increase/93230906007/">USA Today, Dec 18, 2026</a>, the equal slice from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a> (section 1, The Pie tab).</p>
     <p class="takeaway">So $25 an hour full-time is a little over <b>half</b> of one equal
-    per-person slice of the whole pie — and a little over <b>double</b> Minnesota&rsquo;s minimum.</p>
+    per-person slice of the whole pie, and about <b>42%</b> of one equal per-adult (18+)
+    slice — and a little over <b>double</b> Minnesota&rsquo;s minimum.</p>
 
     <h3 style="margin-top:28px">Try any wage yourself</h3>
     <div class="presets" id="presets">
@@ -680,7 +747,8 @@ figure img{border-color:#4a4234}
       <button data-w="21.32">$21.32 bare-bones livable</button>
       <button data-w="25" class="on">$25 proposed</button>
       <button data-w="32.50">$32.50 comfortable (midpoint)</button>
-      <button data-w="46.75">$46.75 = equal slice</button>
+      <button data-w="46.75">$46.75 = equal slice per person</button>
+      <button data-w="58.87">$58.87 = equal slice per adult (18+)</button>
     </div>
     <label for="wage" style="font-family:system-ui,sans-serif;font-size:19px">
       Hourly wage: <b id="wageLabel">$25.00</b></label>
@@ -691,11 +759,15 @@ figure img{border-color:#4a4234}
       <div class="tile"><b id="outWeek">$1,000</b><span>a week</span></div>
     </div>
     <div class="bar-row" style="margin-top:20px">
-      <div class="bar-label"><span>Your wage vs. the $97,000 equal slice</span><b id="outPct">54%</b></div>
+      <div class="bar-label"><span>Your wage vs. the $97,000 equal slice per person</span><b id="outPct">54%</b></div>
       <div class="bar"><i id="outBar" style="width:53.6%;background:var(--gold)"></i></div>
     </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Your wage vs. the &asymp;$122,400 equal slice per adult (18+)</span><b id="outPctAdult">42%</b></div>
+      <div class="bar"><i id="outBarAdult" style="width:42.5%;background:var(--teal)"></i></div>
+    </div>
   </section>
-    <p class="src-line"><b>Source &amp; math:</b> calculator formula: year = hourly wage &times; 2,080; month = year &divide; 12; week = wage &times; 40; percent = year &divide; $97,000 &times; 100. Preset inputs come from the $25 proposal above, the equal slice in The Pie tab, and the livable-wage section below — Minnesota rates <a class="src-link" href="https://www.dli.mn.gov/minwage">Minnesota Dept. of Labor &amp; Industry</a>, equal slice <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>, livable-wage figures in section 6 below.</p>
+    <p class="src-line"><b>Source &amp; math:</b> calculator formula: year = hourly wage &times; 2,080; month = year &divide; 12; week = wage &times; 40; percent = year &divide; $97,000 &times; 100 (per person) and year &divide; $122,400 &times; 100 (per adult 18+; $122,400 &asymp; $33.06 trillion &divide; about 270 million adults, <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>). Preset inputs come from the $25 proposal above, the equal slice in The Pie tab, and the livable-wage section below — Minnesota rates <a class="src-link" href="https://www.dli.mn.gov/minwage">Minnesota Dept. of Labor &amp; Industry</a>, equal slice <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>, livable-wage figures in section 6 below.</p>
 
 
   <!-- 6. LIVABLE WAGE -->
@@ -970,17 +1042,22 @@ figure img{border-color:#4a4234}
   <!-- 7. PUTTING IT TOGETHER -->
   <section>
     <h2>7. Putting it together</h2>
-    <p>The whole country produces about <b>$97,000 per person per year</b> on paper.
+    <p>The whole country produces about <b>$97,000 per person per year</b> on paper —
+    about <b>$122,400 per adult 18+</b> if you divide only among adults.
     A $25-an-hour full-time job pays <b>$52,000</b> — a bit over half that equal slice,
     and double Minnesota&rsquo;s current minimum.</p>
     <p>But the pie isn&rsquo;t cut equally. Of each year&rsquo;s income, the top 1% gets about
-    <b>a fifth</b> — about <b>$2,051,665 per person</b> in that group. The middle 49% gets
-    about <b>two-thirds</b>, about <b>$130,176 per person</b>. And the bottom half gets about
-    <b>an eighth</b> to split fifty ways — about <b>$25,865 per person</b>.
+    <b>a fifth</b> — about <b>$2,051,665 per person</b> in that group
+    ($2,583,578 per adult). The middle 49% gets
+    about <b>two-thirds</b>, about <b>$130,176 per person</b> ($163,926 per adult).
+    And the bottom half gets about
+    <b>an eighth</b> to split fifty ways — about <b>$25,865 per person</b>
+    ($32,570 per adult).
     Of everything owned, the top 1% holds about <b>a third</b>, and the bottom half holds
     about <b>2 cents on the dollar</b>.</p>
     <p>And inside that top 1% sits the <b>top 0.1%</b> — 1 person in 1,000 — taking about
-    <b>10 cents of every income dollar</b> (about <b>$9,781,871 per person</b>) and holding
+    <b>10 cents of every income dollar</b> (about <b>$9,781,871 per person</b>,
+    $12,317,911 per adult) and holding
     about <b>15 cents of every wealth dollar</b>. Roughly half of the top slice, either way
     you cut it, goes to that one-tenth of the group.</p>
     <p>Against a livable wage, $25 an hour sits in the middle: above the bare-bones
@@ -991,7 +1068,7 @@ figure img{border-color:#4a4234}
     to <b>$82.42</b> for a single parent with three kids in the Minneapolis metro
     (MIT, Feb 2026), with comfortable about 40% above each of those in my estimate.</p>
     <p>And the $25 wage itself? Proposed, argued about, <b>not law</b> — yet.</p>
-    <p class="src-line"><b>Source &amp; math:</b> this summary reuses the figures and formulas from sections 1&ndash;6 in The Pie and Wages &amp; Living tabs — bills and status <a class="src-link" href="https://www.usatoday.com/story/money/economy/2026/12/18/democrats-eye-federal-minimum-wage-increase/93230906007/">USA Today, Dec 18, 2026</a>; GDP pie <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>; income shares <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a> and <a class="src-link" href="https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/">IRS Statistics of Income via Tax Foundation (2023)</a>; wealth shares <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>; rural/urban livable wages <a class="src-link" href="https://livingwage.mit.edu/counties/27005">MIT Living Wage — Becker County, MN</a> and <a class="src-link" href="https://livingwage.mit.edu/metros/33460">MIT Living Wage — Minneapolis–St. Paul metro</a> with comfortable = bare-bones &times; 1.4 (Biggie&rsquo;s estimate).</p>
+    <p class="src-line"><b>Source &amp; math:</b> this summary reuses the figures and formulas from sections 1&ndash;6 in The Pie and Wages &amp; Living tabs — bills and status <a class="src-link" href="https://www.usatoday.com/story/money/economy/2026/12/18/democrats-eye-federal-minimum-wage-increase/93230906007/">USA Today, Dec 18, 2026</a>; GDP pie <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a> with per-adult figures dividing by about 270 million adults 18+ (<a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>); income shares <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a> and <a class="src-link" href="https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/">IRS Statistics of Income via Tax Foundation (2023)</a>; wealth shares <a class="src-link" href="https://respublica.media/en/us-wealth-52-trillion-bottom-half/">Federal Reserve Distributional Financial Accounts (breakdown)</a>; rural/urban livable wages <a class="src-link" href="https://livingwage.mit.edu/counties/27005">MIT Living Wage — Becker County, MN</a> and <a class="src-link" href="https://livingwage.mit.edu/metros/33460">MIT Living Wage — Minneapolis–St. Paul metro</a> with comfortable = bare-bones &times; 1.4 (Biggie&rsquo;s estimate).</p>
 
   </section>
 
@@ -1005,6 +1082,10 @@ figure img{border-color:#4a4234}
       <li><b>Population about 340 million</b> — U.S. Census Bureau estimated 342.3 million on July 1, 2026;
         the math here rounds to 340 million.
         <a class="src-link" href="https://usafacts.org/articles/us-population-growth-hit-a-historic-low-in-2026/">Census figures via USAFacts</a></li>
+      <li><b>Adults 18 and over: 270,095,708</b> — U.S. Census Bureau, American Community
+        Survey 2025 (79.0% of 341,784,859 people; Census Vintage estimate 269,763,509 on
+        July 1, 2025). Every per-adult figure on this page rounds this to about 270 million.
+        <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census ACS 2025 table K200104</a></li>
       <li><b>The two $25 bills</b> — Working Families Living Wage Act (Dec 9, 2026) and
         Living Wage For All Act (April 2026); neither has passed.
         <a class="src-link" href="https://www.usatoday.com/story/money/economy/2026/12/18/democrats-eye-federal-minimum-wage-increase/93230906007/">USA Today, Dec 18, 2026</a></li>
@@ -1087,7 +1168,9 @@ figure img{border-color:#4a4234}
     <h3>GDP per person — the pie per person keeps growing</h3>
     <p>Real output per person, inflation-adjusted (2011 international dollars), so these
     bars compare fairly across centuries. The country produces roughly
-    <b>16 times</b> as much per person as in 1850.</p>
+    <b>16 times</b> as much per person as in 1850. This historical series is per person
+    (whole population) as published; the per-adult (18+) version for today — about
+    $122,400 nominal — is in section 1 of The Pie tab.</p>
     <svg class="chart" viewBox="0 0 660 300" role="img" aria-label="Bar chart of GDP per person in 2011 international dollars: 3632 in 1850, 4803 in 1870, about 6600 in 1890, about 9800 in 1910, about 11000 in 1930, 15240 in 1950, about 23500 in 1970, about 37000 in 1990, about 50000 in 2010, 58487 in 2022.">
       <g fill="var(--teal)">
         <rect x="40" y="236" width="44" height="14" rx="4"/><rect x="102" y="232" width="44" height="18" rx="4"/>
@@ -1113,7 +1196,7 @@ figure img{border-color:#4a4234}
         <p class="gen-story">The $25 debate: output per person is the highest ever, and the top slice is back near 1929 levels.</p>
         <ul class="gen-stats">
           <li>Population: <b>≈340 million</b></li>
-          <li>GDP per person: <b>$58,487 in 2022 (latest Maddison year); about $97,000 nominal in 2026 — different dollar bases, see section 1</b><br><small>real, inflation-adjusted, 2011 international dollars unless noted</small></li>
+          <li>GDP per person: <b>$58,487 in 2022 (latest Maddison year); about $97,000 per person / &asymp;$122,400 per adult (18+) nominal in 2026 — different dollar bases, see section 1</b><br><small>real, inflation-adjusted, 2011 international dollars unless noted</small></li>
           <li>Typical/average wage: <b>≈$72,800 a year (2025 average wage)</b><br>— that is today’s dollars</li>
           <li>Top 1% share of income: <b>21.1% (2025, section 2); 20.7% in 2024</b></li>
           <li>Top 1% share of wealth owned: <b>32.5% (Fed, section 3)</b></li>
@@ -1813,7 +1896,8 @@ figure img{border-color:#4a4234}
     <p class="answer">The idea in one sentence: <b>give everybody an equal floor to stand
     on — not an equal ceiling over their head.</b></p>
     <p>The other tabs showed the pie: about <b>$33.06 trillion</b> a year, about
-    <b>$97,000 per person</b> if it were cut equally, but cut very unequally in real life —
+    <b>$97,000 per person</b> if it were cut equally (about <b>$122,400 per adult
+    18+</b>), but cut very unequally in real life —
     the top 1% takes about 21 cents of every income dollar and the bottom half splits
     about 13 cents fifty ways. This tab is about what could be done differently.
     Some of it is James&rsquo;s idea, some of it has already been tried in real places,
@@ -1827,7 +1911,8 @@ figure img{border-color:#4a4234}
     </div>
     <p class="src-line"><b>Source &amp; math:</b> pie figures reused from The Pie tab —
     GDP $33.06 trillion from <a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>,
-    income shares from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>.
+    income shares from <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>;
+    per adult = $33.06 trillion &divide; about 270 million adults 18+ (<a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>).
     The floor idea itself is a proposal, not a measured fact.</p>
   </section>
 
@@ -1839,17 +1924,22 @@ figure img{border-color:#4a4234}
     works more, learns a trade, or builds a business still ends up ahead — they just
     don&rsquo;t start at zero, and nobody falls through the floorboards.</p>
     <div class="bar-row"><div class="bar-label"><span>The equal slice on paper (GDP per person)</span><b>$97,000/yr</b></div>
-      <div class="bar"><i style="width:100%;background:var(--navy)"></i></div></div>
+      <div class="bar"><i style="width:79.2%;background:var(--navy)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>The equal slice per adult 18+ (GDP per adult)</span><b>&asymp; $122,400/yr</b></div>
+      <div class="bar"><i style="width:100%;background:var(--teal)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>Bare-bones livable, one adult (national avg.)</span><b>$44,346/yr</b></div>
-      <div class="bar"><i style="width:45.7%;background:var(--teal)"></i></div></div>
+      <div class="bar"><i style="width:36.2%;background:var(--gold)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>A $1,000-a-month floor, for scale</span><b>$12,000/yr</b></div>
-      <div class="bar"><i style="width:12.4%;background:var(--gold)"></i></div></div>
+      <div class="bar"><i style="width:9.8%;background:var(--gold)"></i></div></div>
     <div class="bar-row"><div class="bar-label"><span>Bottom half&rsquo;s average income today, per person</span><b>$25,865/yr</b></div>
-      <div class="bar"><i style="width:26.7%;background:var(--rust)"></i></div></div>
+      <div class="bar"><i style="width:21.1%;background:var(--rust)"></i></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Bottom half&rsquo;s average income today, per adult (18+)</span><b>$32,570/yr</b></div>
+      <div class="bar"><i style="width:26.6%;background:var(--rust)"></i></div></div>
     <p>Notice the honest gap: a $1,000-a-month floor is <b>not</b> a livable income by
-    itself, and it is nowhere near the full $97,000 equal slice. It is a base to build
+    itself, and it is nowhere near the full $97,000 per-person equal slice
+    (&asymp;$122,400 per adult). It is a base to build
     on — rent help, food security, a cushion — with wages on top. Paying every adult
-    the full bare-bones $44,346 would cost about <b>$11.9 trillion a year</b> before any
+    the full bare-bones $44,346 would cost about <b>$12.0 trillion a year</b> before any
     tax-back, over a third of GDP, which is why real proposals start far below that
     and argue about the level. The level is a choice, and section 3 prices the choices.</p>
     <p class="src-line"><b>Source &amp; math:</b> equal slice and bottom-half average from
@@ -1857,8 +1947,8 @@ figure img{border-color:#4a4234}
     <a class="src-link" href="https://www.fflw.org/blog/top-1-percent-income-share">World Inequality Database series (summary)</a>);
     bare-bones $21.32/hr &times; 2,080 = $44,346 from the MIT summaries in Wages &amp; Living
     (<a class="src-link" href="https://www.regen-fin.com/minimum-wage-vs-living-wage-2026">Regen Fin living-wage explainer</a>).
-    Full bare-bones for all adults: $44,346 &times; about 268 million adults &asymp; $11.9 trillion;
-    $11.9T &divide; $33.06T &asymp; 36% of GDP. Bars scaled to $97,000 = full width.</p>
+    Full bare-bones for all adults: $44,346 &times; about 270 million adults 18+ (<a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>) &asymp; $12.0 trillion;
+    $12.0T &divide; $33.06T &asymp; 36% of GDP. Per adult equal slice: $33.06T &divide; 270 million &asymp; $122,400. Bars scaled to $122,400 = full width.</p>
   </section>
 
   <section>
@@ -1880,7 +1970,9 @@ figure img{border-color:#4a4234}
       <div class="bar"><i style="width:100%;background:var(--teal)"></i></div></div>
     <p>That schedule averages roughly <b>$300 a month per child</b>. There are about
     <b>72 million children</b> under 18 in the U.S., so the child slices together would
-    cost about <b>$259 billion a year</b> — under 1% of GDP. For comparison, Canada
+    cost about <b>$259 billion a year</b> — under 1% of GDP, or about
+    <b>$960 per adult per year</b> ($80 a month per adult) spread across all
+    270 million adults. For comparison, Canada
     already pays a monthly child benefit of up to about <b>$7,787 a year</b> per child
     under 6 and <b>$6,570</b> per child 6 to 17 (Canadian dollars, 2024–25, most to
     lower-income families, tapering as income rises) — roughly double this example
@@ -1898,7 +1990,7 @@ figure img{border-color:#4a4234}
     <p class="src-line"><b>Source &amp; math:</b> children under 18, about 72 million
     (<a class="src-link" href="https://data.census.gov/table/ACSDT1Y2025.B09001">Census Bureau ACS table B09001, 2025</a>:
     71.7 million); child-slice cost = $300 &times; 12 &times; 72 million &asymp; $259 billion,
-    &divide; $33.06 trillion GDP &asymp; 0.8%. Canada amounts from
+    &divide; $33.06 trillion GDP &asymp; 0.8%; per adult = $259 billion &divide; about 270 million adults 18+ (<a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>) &asymp; $960 a year. Canada amounts from
     <a class="src-link" href="https://www.canada.ca/en/employment-social-development/news/2024/07/canada-child-benefit-increases-again-to-keep-up-with-the-cost-of-living.html">Government of Canada, Canada Child Benefit 2024–25</a>.
     2021 credit and poverty figures from
     <a class="src-link" href="https://www.census.gov/library/stories/2022/09/record-drop-in-child-poverty.html">U.S. Census Bureau, record drop in child poverty</a>.
@@ -1910,13 +2002,14 @@ figure img{border-color:#4a4234}
   <section>
     <h2>3. What would a floor cost? Try it yourself</h2>
     <p>The gross cost is simple multiplication: <b>people &times; payment &times; 12
-    months</b>. Using about <b>268 million adults</b> and <b>72 million children</b>
-    (the page&rsquo;s rounded 340 million people, split by age):</p>
+    months</b>. Using about <b>270 million adults 18+</b> and <b>72 million children</b>
+    (Census counts, rounded — together about 342 million people; the per-person figures
+    elsewhere on this page round the whole country to 340 million):</p>
     <div class="steps">
-      <div class="step"><b>$500/mo</b>adult floor<br>≈ $1.61 trillion/yr<br>≈ 4.9% of GDP</div>
-      <div class="step"><b>$1,000/mo</b>adult floor<br>≈ $3.22 trillion/yr<br>≈ 9.7% of GDP</div>
-      <div class="step"><b>~$300/mo</b>average child slice<br>≈ $0.26 trillion/yr<br>≈ 0.8% of GDP</div>
-      <div class="step"><b>$1,000 + $300</b>adult + child together<br>≈ $3.48 trillion/yr<br>≈ 10.5% of GDP</div>
+      <div class="step"><b>$500/mo</b>adult floor<br>≈ $1.62 trillion/yr<br>≈ 4.9% of GDP<br>$6,000 per adult/yr</div>
+      <div class="step"><b>$1,000/mo</b>adult floor<br>≈ $3.24 trillion/yr<br>≈ 9.8% of GDP<br>$12,000 per adult/yr</div>
+      <div class="step"><b>~$300/mo</b>average child slice<br>≈ $0.26 trillion/yr<br>≈ 0.8% of GDP<br>&asymp; $960 per adult/yr</div>
+      <div class="step"><b>$1,000 + $300</b>adult + child together<br>≈ $3.50 trillion/yr<br>≈ 10.6% of GDP<br>$12,960 per adult/yr<br>($10,292 per person/yr)</div>
     </div>
     <p>For scale: the top 1%&rsquo;s income slice is about <b>$6.98 trillion</b> a year
     and the bottom half&rsquo;s whole slice is about <b>$4.40 trillion</b>, so a
@@ -1941,13 +2034,17 @@ figure img{border-color:#4a4234}
       Average child slice: <b id="floorChildLabel">$300/mo</b></label>
     <input type="range" id="floorChild" min="0" max="750" step="25" value="300">
     <div class="calc-out">
-      <div class="tile"><b id="floorCost">≈ $3.48T</b><span>gross cost a year</span></div>
-      <div class="tile"><b id="floorGdp">10.5%</b><span>of the $33.06T pie (GDP)</span></div>
+      <div class="tile"><b id="floorCost">≈ $3.50T</b><span>gross cost a year</span></div>
+      <div class="tile"><b id="floorGdp">10.6%</b><span>of the $33.06T pie (GDP)</span></div>
       <div class="tile"><b id="floorTop">50%</b><span>of the top 1%&rsquo;s $6.98T income slice</span></div>
+      <div class="tile"><b id="floorPerAdult">$12,960</b><span>gross cost per adult (18+) a year<br>(total &divide; 270 million adults)</span></div>
+      <div class="tile"><b id="floorPerPerson">$10,292</b><span>gross cost per person a year<br>(total &divide; 340 million people)</span></div>
     </div>
     <p class="src-line"><b>Source &amp; math:</b> formula: gross cost =
-    (268 million adults &times; adult payment + 72 million children &times; child payment)
-    &times; 12. Adult/child split from Census age counts
+    (270 million adults 18+ &times; adult payment + 72 million children &times; child payment)
+    &times; 12; cost per adult = total &divide; 270 million adults; cost per person =
+    total &divide; 340 million people. Adult count from <a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a> (270,095,708, rounded);
+    child count and adult/child split from Census age counts
     (<a class="src-link" href="https://data.census.gov/table/ACSDT1Y2025.B09001">Census Bureau ACS table B09001, 2025</a>;
     a similar published calculation puts $1,000/month for every adult at about $3.24 trillion gross:
     <a class="src-link" href="https://ubiunitedstates.com/learn/what-would-ubi-cost/">What would universal basic income cost?</a>).
@@ -2148,7 +2245,7 @@ figure img{border-color:#4a4234}
         <p>• Bargaining power: with a floor under you, a bad job has to pay decently
         to keep you — which lifts wages without only relying on a wage law.</p></div>
       <div class="era"><h3>The case against, and the risks</h3>
-        <p>• It is expensive. Even $500 a month for adults is about $1.6 trillion
+        <p>• It is expensive. Even $500 a month for adults is about $1.62 trillion
         gross a year; somebody&rsquo;s taxes, prices, or other programs pay for it.</p>
         <p>• Work incentives cut both ways: pilots so far show little or no drop
         in work, but they were small and temporary — a permanent national floor is
@@ -2161,8 +2258,8 @@ figure img{border-color:#4a4234}
         <p>• Funding it from the top invites avoidance and political fight — the
         91% era tab shows how hard that fight gets, and how it ended last time.</p></div>
     </div>
-    <p class="src-line"><b>Source &amp; math:</b> $500/month adult cost = 268 million
-    &times; $500 &times; 12 &asymp; $1.61 trillion (formula in section 3). Child-poverty
+    <p class="src-line"><b>Source &amp; math:</b> $500/month adult cost = 270 million
+    adults 18+ &times; $500 &times; 12 &asymp; $1.62 trillion (formula in section 3). Child-poverty
     and pilot claims from
     <a class="src-link" href="https://www.census.gov/library/stories/2022/09/record-drop-in-child-poverty.html">U.S. Census Bureau</a>
     and <a class="src-link" href="https://catalog.results4america.org/case-studies/guaranteed-income-stockton">Results for America: Stockton SEED</a>.
@@ -2180,14 +2277,16 @@ figure img{border-color:#4a4234}
       <div class="step"><b>5</b>The cap question: still parked — options in section 6, decided another day</div>
     </div>
     <p class="takeaway">The pie is already big enough that nobody has to fall through
-    the floor: about <b>$97,000 per person</b> is produced every year. The question
+    the floor: about <b>$97,000 per person</b> is produced every year — about
+    <b>$122,400 per adult 18+</b>. The question
     this tab leaves open is not whether a floor is possible — Alaska, Canada,
     Stockton, Norway, Connecticut, and America&rsquo;s own 2021 experiment each show
     a piece of it working — it is <b>how high the floor should be, who pays, and
     whether there is a cap</b>. Those are choices, and now they have numbers next
     to them.</p>
     <p class="src-line"><b>Source &amp; math:</b> $97,000 per person = $33.06 trillion
-    &divide; 340 million people, from The Pie tab
+    &divide; 340 million people; &asymp;$122,400 per adult = $33.06 trillion &divide;
+    about 270 million adults 18+ (<a class="src-link" href="https://data.census.gov/table/ACSSE2025.K200104">Census Bureau ACS 2025 table K200104</a>), from The Pie tab
     (<a class="src-link" href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">BEA GDP release (PDF)</a>).
     Examples as sourced in sections 2, 4, 5, and 7 above.</p>
   </section>
@@ -2234,6 +2333,9 @@ figure img{border-color:#4a4234}
     var pct=year/97000*100;
     document.getElementById('outPct').textContent=Math.round(pct)+'%';
     document.getElementById('outBar').style.width=Math.min(pct,100)+'%';
+    var pctAdult=year/122400*100;
+    document.getElementById('outPctAdult').textContent=Math.round(pctAdult)+'%';
+    document.getElementById('outBarAdult').style.width=Math.min(pctAdult,100)+'%';
     var btns=document.querySelectorAll('#presets button');
     btns.forEach(function(b){ b.classList.toggle('on', parseFloat(b.dataset.w)===w); });
   }
@@ -2243,16 +2345,18 @@ figure img{border-color:#4a4234}
   });
   update(25);
 
-  // Solution floor calculator: gross cost = (268M adults x adult + 72M children x child) x 12
+  // Solution floor calculator: gross cost = (270M adults x adult + 72M children x child) x 12
   var fAdult=document.getElementById('floorAdult'), fChild=document.getElementById('floorChild');
   function floorUpdate(){
     var a=parseFloat(fAdult.value), c=parseFloat(fChild.value);
-    var cost=(268000000*a+72000000*c)*12;
+    var cost=(270000000*a+72000000*c)*12;
     document.getElementById('floorAdultLabel').textContent='$'+a.toLocaleString('en-US')+'/mo';
     document.getElementById('floorChildLabel').textContent='$'+c.toLocaleString('en-US')+'/mo';
     document.getElementById('floorCost').textContent='\u2248 $'+(cost/1e12).toFixed(2)+'T';
     document.getElementById('floorGdp').textContent=(cost/33.06e12*100).toFixed(1)+'%';
     document.getElementById('floorTop').textContent=Math.round(cost/6.98e12*100)+'%';
+    document.getElementById('floorPerAdult').textContent='$'+Math.round(cost/270000000).toLocaleString('en-US');
+    document.getElementById('floorPerPerson').textContent='$'+Math.round(cost/340000000).toLocaleString('en-US');
     document.querySelectorAll('#floorPresets button').forEach(function(b){
       b.classList.toggle('on',parseFloat(b.dataset.a)===a&&parseFloat(b.dataset.c)===c);
     });
