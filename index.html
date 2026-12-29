@@ -273,6 +273,9 @@ figure img{border-color:#4a4234}
 .top-nums.four{grid-template-columns:repeat(4,1fr)}
 @media(max-width:820px){.top-nums.four{grid-template-columns:1fr 1fr}}
 .variant-label{font-family:system-ui,sans-serif;font-size:18px;font-weight:700;margin:14px 0 6px}
+.support-table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:18px;margin:10px 0}
+.support-table th,.support-table td{border:1px solid var(--line);padding:8px;text-align:right}
+.support-table th:first-child,.support-table td:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -1159,7 +1162,8 @@ figure img{border-color:#4a4234}
   <!-- STANDING RULE (Dec 29, 2026): these cards live in their own tab,
        "The Neighbor and I", split Rural living / Urban living, each with
        Single parent 3 children, Single parent 2 children, and Two adults
-       5 children (one working / both working), bare-bones vs comfortable.
+       5 children, and Two adults 2 children at home + child support
+       for 3 children elsewhere, bare-bones vs comfortable.
        Kept updated. Generic labels only - no names. -->
   <section class="top-wage" id="top-wage-cards">
     <h2>What wage does a single parent need to live comfortably?</h2>
@@ -1200,6 +1204,30 @@ figure img{border-color:#4a4234}
           <div class="top-num"><small>COMFORTABLE EACH (ESTIMATE)</small><b>$55.95<span>/hr</span></b><span class="yr">$116,376 a year each<br>$9,698 a month each<br>household $232,752 a year</span></div>
         </div>
       </div>
+      <div class="top-card wide">
+        <h3>Two adults, 2 children at home + child support for 3 children</h3>
+        <p class="place">RURAL &mdash; BECKER COUNTY, MN</p>
+        <p class="variant-label">First, the home itself &mdash; two adults, 2 children (MIT, before any child support)</p>
+        <div class="top-nums">
+          <div class="top-num"><small>ONE WORKING, BARE-BONES (MIT)</small><b>$38.20<span>/hr</span></b><span class="yr">$79,456 a year<br>$6,621 a month</span></div>
+          <div class="top-num"><small>ONE WORKING, COMFORTABLE (EST.)</small><b>$53.48<span>/hr</span></b><span class="yr">$111,238 a year<br>$9,270 a month</span></div>
+          <div class="top-num"><small>BOTH WORKING, BARE-BONES EACH (MIT)</small><b>$26.36<span>/hr</span></b><span class="yr">$54,829 a year each<br>$4,569 a month each</span></div>
+          <div class="top-num"><small>BOTH WORKING, COMFORTABLE EACH (EST.)</small><b>$36.90<span>/hr</span></b><span class="yr">$76,760 a year each<br>$6,397 a month each</span></div>
+        </div>
+        <p class="variant-label">Then add child support for the 3 children living elsewhere</p>
+        <p>There is no one true support number &mdash; Minnesota figures it from <b>both</b> parents&rsquo;
+        incomes, parenting time (overnights), and child-care/medical costs (income-shares model,
+        <a class="src-link" href="https://www.revisor.mn.gov/statutes/cite/518a.35">Minn. Stat. &sect;518A.35 guideline</a>).
+        So instead of inventing an order, here is what different support amounts do to the wage needed.
+        Comfortable here = (bare-bones home + support) &times; 1.4. Support is added dollar-for-dollar;
+        since support is paid out of after-tax money, the true gross wage needed is a bit higher.</p>
+        <table class="support-table">
+          <tr><th>Child support paid</th><th>One working: bare-bones</th><th>One working: comfortable</th><th>Both working: bare-bones each</th><th>Both working: comfortable each</th></tr>
+          <tr><td>$500/mo</td><td>$41.08/hr</td><td>$57.52/hr</td><td>$27.80/hr</td><td>$38.92/hr</td></tr><tr><td>$1,000/mo</td><td>$43.97/hr</td><td>$61.56/hr</td><td>$29.24/hr</td><td>$40.94/hr</td></tr><tr><td>$1,500/mo</td><td>$46.85/hr</td><td>$65.60/hr</td><td>$30.69/hr</td><td>$42.96/hr</td></tr>
+        </table>
+        <p>Example, at $1,000 a month support: one working needs the bare-bones / comfortable wage in that row;
+        both working, each needs the &ldquo;each&rdquo; wage in that row. Year = hourly &times; 2,080; month = year &divide; 12.</p>
+      </div>
     </div>
     <h3 class="living-split">Urban living</h3>
     <p class="living-split-sub">Minneapolis&ndash;St. Paul metro &mdash; bare-bones source:
@@ -1235,6 +1263,30 @@ figure img{border-color:#4a4234}
           <div class="top-num"><small>COMFORTABLE EACH (ESTIMATE)</small><b>$74.03<span>/hr</span></b><span class="yr">$153,982 a year each<br>$12,832 a month each<br>household $307,964 a year</span></div>
         </div>
       </div>
+      <div class="top-card wide">
+        <h3>Two adults, 2 children at home + child support for 3 children</h3>
+        <p class="place">URBAN &mdash; MINNEAPOLIS&ndash;ST. PAUL METRO</p>
+        <p class="variant-label">First, the home itself &mdash; two adults, 2 children (MIT, before any child support)</p>
+        <div class="top-nums">
+          <div class="top-num"><small>ONE WORKING, BARE-BONES (MIT)</small><b>$43.23<span>/hr</span></b><span class="yr">$89,918 a year<br>$7,493 a month</span></div>
+          <div class="top-num"><small>ONE WORKING, COMFORTABLE (EST.)</small><b>$60.52<span>/hr</span></b><span class="yr">$125,886 a year<br>$10,490 a month</span></div>
+          <div class="top-num"><small>BOTH WORKING, BARE-BONES EACH (MIT)</small><b>$33.86<span>/hr</span></b><span class="yr">$70,429 a year each<br>$5,869 a month each</span></div>
+          <div class="top-num"><small>BOTH WORKING, COMFORTABLE EACH (EST.)</small><b>$47.40<span>/hr</span></b><span class="yr">$98,600 a year each<br>$8,217 a month each</span></div>
+        </div>
+        <p class="variant-label">Then add child support for the 3 children living elsewhere</p>
+        <p>There is no one true support number &mdash; Minnesota figures it from <b>both</b> parents&rsquo;
+        incomes, parenting time (overnights), and child-care/medical costs (income-shares model,
+        <a class="src-link" href="https://www.revisor.mn.gov/statutes/cite/518a.35">Minn. Stat. &sect;518A.35 guideline</a>).
+        So instead of inventing an order, here is what different support amounts do to the wage needed.
+        Comfortable here = (bare-bones home + support) &times; 1.4. Support is added dollar-for-dollar;
+        since support is paid out of after-tax money, the true gross wage needed is a bit higher.</p>
+        <table class="support-table">
+          <tr><th>Child support paid</th><th>One working: bare-bones</th><th>One working: comfortable</th><th>Both working: bare-bones each</th><th>Both working: comfortable each</th></tr>
+          <tr><td>$500/mo</td><td>$46.11/hr</td><td>$64.56/hr</td><td>$35.30/hr</td><td>$49.42/hr</td></tr><tr><td>$1,000/mo</td><td>$49.00/hr</td><td>$68.60/hr</td><td>$36.74/hr</td><td>$51.44/hr</td></tr><tr><td>$1,500/mo</td><td>$51.88/hr</td><td>$72.64/hr</td><td>$38.19/hr</td><td>$53.46/hr</td></tr>
+        </table>
+        <p>Example, at $1,000 a month support: one working needs the bare-bones / comfortable wage in that row;
+        both working, each needs the &ldquo;each&rdquo; wage in that row. Year = hourly &times; 2,080; month = year &divide; 12.</p>
+      </div>
     </div>
     <p class="src-line"><b>Source &amp; math:</b> bare-bones from the MIT Living Wage Calculator,
     updated February 15, 2026, checked December 29, 2026 &mdash; rural:
@@ -1250,6 +1302,12 @@ figure img{border-color:#4a4234}
     medical, transportation, civic, other; housing held at the 3-children level) for the 4th
     and 5th child, taxes scaled the same way. Not an MIT figure. In MIT&rsquo;s both-working
     tables the hourly wage is what <i>each</i> adult must earn, assuming the other earns the same.
+    <b>Child-support card:</b> home figures are MIT 2 adults / 2 children (rural one working $38.20,
+    both working $26.36 each; urban $43.23 / $33.86 each). Minnesota child support uses the income-shares
+    model &mdash; both parents&rsquo; incomes, a guideline schedule by number of children, a parenting-time
+    (overnights) adjustment, plus child-care and medical support figured separately
+    (<a class="src-link" href="https://www.revisor.mn.gov/statutes/cite/518a.35">Minn. Stat. &sect;518A.35</a>) &mdash;
+    so no single support amount is shown as &ldquo;the&rdquo; figure; the $500/$1,000/$1,500 rows are examples only.
     Full breakdown by household type is in the Wages &amp; Living tab.</p>
   </section>
 
