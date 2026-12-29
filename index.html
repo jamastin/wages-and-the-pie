@@ -250,6 +250,23 @@ figure img{border-color:#4a4234}
 .tile .sub{display:block;font-family:system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);margin-top:10px}
 .pc-adult{border-top:2px solid var(--gold);margin-top:16px;padding-top:14px}
 .pc-adult .pc-per{color:var(--gold);text-shadow:0 0 18px rgba(255,201,77,.45)}
+
+/* STANDING RULE (Dec 29, 2026): the two single-parent wage cards stay at the very top
+   of the website, first thing seen, and are updated first in any future update.
+   Generic labels only - no names, no personal references. */
+.top-wage{margin:18px 0 8px}
+.top-wage h2{font-size:clamp(28px,5vw,38px)}
+.top-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:820px){.top-cards{grid-template-columns:1fr}}
+.top-card{background:var(--chip);border:2px solid var(--teal);border-radius:16px;padding:20px 18px}
+.top-card h3{font-size:30px;margin:0 0 4px}
+.top-card .place{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:0 0 12px}
+.top-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.top-num small{display:block;font-family:system-ui,sans-serif;font-size:16px;color:var(--muted);line-height:1.35}
+.top-num b{display:block;font-size:clamp(34px,6vw,48px);line-height:1.1;color:#7ee7f9;text-shadow:0 0 18px rgba(45,212,238,.55)}
+.top-num b span{font-size:19px;font-weight:400;color:var(--muted);text-shadow:none}
+.top-num .yr{display:block;font-family:system-ui,sans-serif;font-size:19px;line-height:1.5;margin-top:6px}
+.top-metro{font-family:system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -258,6 +275,44 @@ figure img{border-color:#4a4234}
   <h1>Wages &amp; The Pie</h1>
   <p class="lede">Is the minimum wage going to $25? How big is the whole country&rsquo;s pie?
   And who gets what slice? Here it all is, with pictures — plus a Solution tab with a fairer-split idea and what it would cost.</p>
+
+  <!-- STANDING RULE (Dec 29, 2026): these two cards stay at the very top of the website,
+       first thing seen, and are updated first in any future update. Generic labels only. -->
+  <section class="top-wage" id="top-wage-cards">
+    <h2>What wage does a single parent need to live comfortably?</h2>
+    <p>One paycheck carrying everything, full-time. <b>Bare-bones</b> is the MIT Living Wage
+    Calculator figure: basic needs covered, nothing left over. <b>Comfortable</b> is an
+    estimate with a cushion on top of that &mdash; it is not an MIT figure.</p>
+    <div class="top-cards">
+      <div class="top-card">
+        <h3>Single parent, 3 children</h3>
+        <p class="place">BECKER COUNTY, MN (RURAL)</p>
+        <div class="top-nums">
+          <div class="top-num"><small>BARE-BONES (MIT)</small><b>$60.72<span>/hr</span></b><span class="yr">$126,298 a year<br>$10,525 a month</span></div>
+          <div class="top-num"><small>COMFORTABLE (ESTIMATE)</small><b>$85.01<span>/hr</span></b><span class="yr">$176,821 a year<br>$14,735 a month</span></div>
+        </div>
+        <p class="top-metro">Minneapolis&ndash;St. Paul metro, for comparison: bare-bones <b>$82.42/hr</b> ($171,434 a year · $14,286 a month); comfortable estimate <b>$115.39/hr</b> ($240,011 a year · $20,001 a month).</p>
+      </div>
+      <div class="top-card">
+        <h3>Single parent, 2 children</h3>
+        <p class="place">BECKER COUNTY, MN (RURAL)</p>
+        <div class="top-nums">
+          <div class="top-num"><small>BARE-BONES (MIT)</small><b>$48.50<span>/hr</span></b><span class="yr">$100,880 a year<br>$8,407 a month</span></div>
+          <div class="top-num"><small>COMFORTABLE (ESTIMATE)</small><b>$67.90<span>/hr</span></b><span class="yr">$141,232 a year<br>$11,769 a month</span></div>
+        </div>
+        <p class="top-metro">Minneapolis&ndash;St. Paul metro, for comparison: bare-bones <b>$65.21/hr</b> ($135,637 a year · $11,303 a month); comfortable estimate <b>$91.29/hr</b> ($189,883 a year · $15,824 a month).</p>
+      </div>
+    </div>
+    <p class="src-line"><b>Source &amp; math:</b> bare-bones from the MIT Living Wage Calculator,
+    updated February 15, 2026, checked December 29, 2026 &mdash; rural:
+    <a class="src-link" href="https://livingwage.mit.edu/counties/27005">MIT Living Wage &mdash; Becker County, MN</a>
+    (1 adult, 3 children $60.72/hr; 1 adult, 2 children $48.50/hr); urban:
+    <a class="src-link" href="https://livingwage.mit.edu/metros/33460">MIT Living Wage &mdash; Minneapolis&ndash;St. Paul metro</a>
+    (3 children $82.42/hr; 2 children $65.21/hr). Comfortable formula (estimate, not MIT):
+    <b>comfortable = bare-bones &times; 1.4</b> &mdash; for example $60.72 &times; 1.4 = $85.01 and
+    $48.50 &times; 1.4 = $67.90. Year = hourly &times; 2,080 full-time hours; month = year &divide; 12.
+    Full breakdown by household type is in the Wages &amp; Living tab below.</p>
+  </section>
 
   <nav class="tabs" role="tablist" aria-label="Pages">
     <button role="tab" id="tab-pie" aria-selected="true" aria-controls="panel-pie" class="on">The Pie</button>
