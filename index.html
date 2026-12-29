@@ -269,6 +269,10 @@ figure img{border-color:#4a4234}
 .top-metro{font-family:system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:14px 0 0}
 .living-split{font-size:clamp(26px,4.5vw,34px);margin:28px 0 4px;color:#7ee7f9}
 .living-split-sub{font-family:system-ui,sans-serif;font-size:18px;color:var(--muted);margin:0 0 6px}
+.top-card.wide{grid-column:1/-1}
+.top-nums.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.top-nums.four{grid-template-columns:1fr 1fr}}
+.variant-label{font-family:system-ui,sans-serif;font-size:18px;font-weight:700;margin:14px 0 6px}
 </style>
 </head>
 <body>
@@ -1154,7 +1158,8 @@ figure img{border-color:#4a4234}
   <div id="panel-neighbor" role="tabpanel" aria-labelledby="tab-neighbor" hidden>
   <!-- STANDING RULE (Dec 29, 2026): these cards live in their own tab,
        "The Neighbor and I", split Rural living / Urban living, each with
-       Single parent 3 children and 2 children, bare-bones vs comfortable.
+       Single parent 3 children, Single parent 2 children, and Two adults
+       5 children (one working / both working), bare-bones vs comfortable.
        Kept updated. Generic labels only - no names. -->
   <section class="top-wage" id="top-wage-cards">
     <h2>What wage does a single parent need to live comfortably?</h2>
@@ -1181,6 +1186,20 @@ figure img{border-color:#4a4234}
           <div class="top-num"><small>COMFORTABLE (ESTIMATE)</small><b>$67.90<span>/hr</span></b><span class="yr">$141,232 a year<br>$11,769 a month</span></div>
         </div>
       </div>
+      <div class="top-card wide">
+        <h3>Two adults, 5 children</h3>
+        <p class="place">RURAL &mdash; BECKER COUNTY, MN</p>
+        <p class="variant-label">One adult working &mdash; that one paycheck carries the household</p>
+        <div class="top-nums">
+          <div class="top-num"><small>BARE-BONES (ESTIMATE*)</small><b>$51.42<span>/hr</span></b><span class="yr">$106,954 a year<br>$8,913 a month</span></div>
+          <div class="top-num"><small>COMFORTABLE (ESTIMATE)</small><b>$71.99<span>/hr</span></b><span class="yr">$149,739 a year<br>$12,478 a month</span></div>
+        </div>
+        <p class="variant-label">Both adults working &mdash; wage <i>each</i> must earn (MIT way of stating it)</p>
+        <div class="top-nums">
+          <div class="top-num"><small>BARE-BONES EACH (ESTIMATE*)</small><b>$39.97<span>/hr</span></b><span class="yr">$83,138 a year each<br>$6,928 a month each<br>household $166,276 a year</span></div>
+          <div class="top-num"><small>COMFORTABLE EACH (ESTIMATE)</small><b>$55.95<span>/hr</span></b><span class="yr">$116,376 a year each<br>$9,698 a month each<br>household $232,752 a year</span></div>
+        </div>
+      </div>
     </div>
     <h3 class="living-split">Urban living</h3>
     <p class="living-split-sub">Minneapolis&ndash;St. Paul metro &mdash; bare-bones source:
@@ -1202,6 +1221,20 @@ figure img{border-color:#4a4234}
           <div class="top-num"><small>COMFORTABLE (ESTIMATE)</small><b>$91.29<span>/hr</span></b><span class="yr">$189,883 a year<br>$15,824 a month</span></div>
         </div>
       </div>
+      <div class="top-card wide">
+        <h3>Two adults, 5 children</h3>
+        <p class="place">URBAN &mdash; MINNEAPOLIS&ndash;ST. PAUL METRO</p>
+        <p class="variant-label">One adult working &mdash; that one paycheck carries the household</p>
+        <div class="top-nums">
+          <div class="top-num"><small>BARE-BONES (ESTIMATE*)</small><b>$58.86<span>/hr</span></b><span class="yr">$122,429 a year<br>$10,202 a month</span></div>
+          <div class="top-num"><small>COMFORTABLE (ESTIMATE)</small><b>$82.41<span>/hr</span></b><span class="yr">$171,413 a year<br>$14,284 a month</span></div>
+        </div>
+        <p class="variant-label">Both adults working &mdash; wage <i>each</i> must earn (MIT way of stating it)</p>
+        <div class="top-nums">
+          <div class="top-num"><small>BARE-BONES EACH (ESTIMATE*)</small><b>$52.88<span>/hr</span></b><span class="yr">$109,990 a year each<br>$9,166 a month each<br>household $219,980 a year</span></div>
+          <div class="top-num"><small>COMFORTABLE EACH (ESTIMATE)</small><b>$74.03<span>/hr</span></b><span class="yr">$153,982 a year each<br>$12,832 a month each<br>household $307,964 a year</span></div>
+        </div>
+      </div>
     </div>
     <p class="src-line"><b>Source &amp; math:</b> bare-bones from the MIT Living Wage Calculator,
     updated February 15, 2026, checked December 29, 2026 &mdash; rural:
@@ -1211,6 +1244,12 @@ figure img{border-color:#4a4234}
     (3 children $82.42/hr; 2 children $65.21/hr). Comfortable formula (estimate, not MIT):
     <b>comfortable = bare-bones &times; 1.4</b> &mdash; for example $60.72 &times; 1.4 = $85.01 and
     $48.50 &times; 1.4 = $67.90. Year = hourly &times; 2,080 full-time hours; month = year &divide; 12.
+    <b>*Two adults, 5 children:</b> MIT only tables up to 3 children, so those bare-bones
+    figures are our estimate built from MIT&rsquo;s own costs &mdash; MIT&rsquo;s 2-adults/3-children
+    required income, plus the MIT cost of each added child (food, child care when both work,
+    medical, transportation, civic, other; housing held at the 3-children level) for the 4th
+    and 5th child, taxes scaled the same way. Not an MIT figure. In MIT&rsquo;s both-working
+    tables the hourly wage is what <i>each</i> adult must earn, assuming the other earns the same.
     Full breakdown by household type is in the Wages &amp; Living tab.</p>
   </section>
 
